@@ -27,6 +27,27 @@ func extractNumbersFromText(text string) (int, bool) {
 	return 0, false
 }
 
+// extractPriceFromText extracts a 3-4 digit price, stripping a single stray
+// leading '1' if the OCR produces a 5-digit string starting with '1'.
+func extractPriceFromText(text string) (int, bool) {
+	var digitsOnly []byte
+	for i := 0; i < len(text); i++ {
+		if text[i] >= '0' && text[i] <= '9' {
+			digitsOnly = append(digitsOnly, text[i])
+		}
+	}
+	if len(digitsOnly) == 0 {
+		return 0, false
+	}
+	if len(digitsOnly) == 5 && digitsOnly[0] == '1' {
+		digitsOnly = digitsOnly[1:]
+	}
+	if num, err := strconv.Atoi(string(digitsOnly)); err == nil {
+		return num, true
+	}
+	return 0, false
+}
+
 // MoveMouseSafe moves the mouse to a safe location (10, 10) to avoid blocking OCR
 func MoveMouseSafe(controller *maa.Controller) {
 	// Use PostClick to move mouse to a safe corner
