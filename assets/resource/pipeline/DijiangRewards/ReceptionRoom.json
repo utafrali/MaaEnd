@@ -54,9 +54,9 @@
             "[JumpBack]ReceiveClues",
             "[JumpBack]StartExchange",
             "[JumpBack]ReceptionRoomClickTips",
-            "[JumpBack]ExitReceptionRoom",
             "[JumpBack]WhiteConfirmButtonType1",
             "[JumpBack]EndExchange",
+            "[JumpBack]ExitReceptionRoom",
             "ReceptionRoom",
             "[JumpBack]WhiteConfirmButtonType2" //防止领取好友赠送线索动作点击失效
         ]
@@ -593,6 +593,7 @@
     },
     "EndExchange": {
         "doc": "[会客室·线索] 情报交流结束弹窗出现时点击确认结束",
+        "pre_delay": 3000,
         "recognition": {
             "type": "And",
             "param": {
